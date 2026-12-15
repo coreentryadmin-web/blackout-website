@@ -4,7 +4,7 @@ export const site = {
   description:
     "We’re building more than a chat room — a serious trading community on Discord where operators share flow, levels, and execution in real time.",
   logo: "/favicon.svg",
-  heroImage: "/logo.png",
+  heroImage: "/hero-b.png",
   whopLogo: "/whop-logo.jpg",
   discordInvite: "https://discord.gg/2SJN9jx8S",
   whopUrl: "https://whop.com/blackout-2d9c/",
