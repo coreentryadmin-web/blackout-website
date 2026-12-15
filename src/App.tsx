@@ -174,24 +174,6 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--cta">
-          <div className="container cta reveal">
-            <p className="section__label">Get started</p>
-            <h2 className="cta__title">Ready to plug in?</h2>
-            <p className="cta__text">Free on Discord. Go deeper on Whop when you’re ready.</p>
-            <div className="cta__actions">
-              <a className="btn btn--primary btn--lg" href={site.discordInvite} target="_blank" rel="noopener noreferrer">
-                <DiscordIcon className="btn__icon btn__icon--discord" />
-                Join Discord
-              </a>
-              <a className="btn btn--outline btn--lg" href={site.whopUrl} target="_blank" rel="noopener noreferrer">
-                <WhopIcon className="btn__icon btn__icon--whop" />
-                Go to Whop
-              </a>
-            </div>
-          </div>
-        </section>
-
         <section className="section section--faq" id="faq">
           <div className="container">
             <p className="section__label">Questions</p>
