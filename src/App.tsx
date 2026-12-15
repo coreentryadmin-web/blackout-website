@@ -1,5 +1,5 @@
 import { useEffect, type CSSProperties } from "react";
-import { DiscordIcon, StyleIcon, WhopIcon } from "./components/Icons";
+import { DiscordIcon, StyleIcon } from "./components/Icons";
 import { site } from "./config/site";
 
 function App() {
@@ -82,7 +82,6 @@ function App() {
                   Join the community
                 </a>
                 <a className="btn btn--outline btn--lg" href={site.whopUrl} target="_blank" rel="noopener noreferrer">
-                  <WhopIcon className="btn__icon btn__icon--whop" />
                   Memberships
                 </a>
               </div>
