@@ -37,6 +37,10 @@ function App() {
             <a href="#community">Community</a>
             <a href="#features">Features</a>
             <a href="#faq">FAQ</a>
+            <a className="nav__coin" href={site.networkUrl} target="_blank" rel="noopener noreferrer">
+              <span className="nav__coin-dot" aria-hidden />
+              NETWORK Coin
+            </a>
             <a className="btn btn--ghost btn--sm" href={site.discordInvite} target="_blank" rel="noopener noreferrer">
               <DiscordIcon className="btn__icon btn__icon--discord" />
               Discord
@@ -217,6 +221,7 @@ function App() {
             <li><a href="#faq">FAQ</a></li>
             <li><a href={site.discordInvite} target="_blank" rel="noopener noreferrer">Discord</a></li>
             <li><a href={site.whopUrl} target="_blank" rel="noopener noreferrer">Whop</a></li>
+            <li><a href={site.networkUrl} target="_blank" rel="noopener noreferrer">NETWORK Coin</a></li>
           </ul>
           {site.contactEmail ? (
             <p className="footer__contact">

@@ -8,6 +8,7 @@ export const site = {
   whopLogo: "/whop-logo.jpg",
   discordInvite: "https://discord.gg/2SJN9jx8S",
   whopUrl: "https://whop.com/blackout-2d9c/",
+  networkUrl: "https://www.networkyournetworth.com/",
   marquee: [
     "DAY TRADING",
     "SWINGS",
