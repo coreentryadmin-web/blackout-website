@@ -1,7 +1,6 @@
 import { useEffect, type CSSProperties } from "react";
 import { DiscordIcon, StyleIcon, WhopIcon } from "./components/Icons";
 import { site } from "./config/site";
-import { Ticker, WordScroll } from "./components/Ticker";
 
 function App() {
   useEffect(() => {
@@ -100,8 +99,6 @@ function App() {
           </div>
         </section>
 
-        <Ticker words={[]} />
-        <WordScroll words={site.focusScroll} reverse />
 
         <section className="section section--styles" id="styles">
           <div className="container">
