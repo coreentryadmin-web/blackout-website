@@ -53,7 +53,7 @@ export const site = {
     {
       id: "wheel",
       icon: "cycle",
-      title: "The Wheel",
+      title: "The Wheel Theory",
       tag: "Income strategy",
       description:
         "Sell cash-secured puts, take assignment, sell covered calls — repeat. We walk through strike selection and when to roll.",
