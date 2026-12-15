@@ -20,6 +20,7 @@ export const site = {
     "DISCORD",
     "WHOP",
   ],
+  focusScroll: ["OPTIONS TRADING", "SWING TRADES", "WHEEL THEORY"],
   tradingStyles: [
     {
       id: "day",

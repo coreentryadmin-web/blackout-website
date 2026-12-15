@@ -439,6 +439,31 @@ img {
   line-height: 1.4;
 }
 
+.ticker--words {
+  border-top: none;
+  background: linear-gradient(90deg, rgba(132, 204, 22, 0.08), rgba(132, 204, 22, 0.02), rgba(132, 204, 22, 0.08));
+  padding: 1rem 0;
+}
+
+.ticker--reverse .ticker__track {
+  animation-direction: reverse;
+}
+
+.ticker__word--big {
+  font-size: 1rem;
+  letter-spacing: 0.24em;
+  color: var(--yellow);
+  border-right: none;
+  padding: 0 1.75rem;
+}
+
+.ticker__word--big::after {
+  content: "◆";
+  margin-left: 3.5rem;
+  font-size: 0.5rem;
+  color: rgba(163, 230, 53, 0.5);
+}
+
 @keyframes ticker-scroll {
   from {
     transform: translateX(0);
