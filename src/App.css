@@ -1605,3 +1605,56 @@ body {
     display: none;
   }
 }
+
+/* —— Green rings around the trading-style cards —— */
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.style-card {
+  border-color: rgba(163, 230, 53, 0.28);
+  box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.06), 0 0 24px -6px rgba(163, 230, 53, 0.18);
+  isolation: isolate;
+}
+
+.style-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--ring-angle),
+    transparent 0deg,
+    transparent 250deg,
+    rgba(163, 230, 53, 0.9) 320deg,
+    #a3e635 350deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ring-spin 6s linear infinite;
+  animation-delay: calc(var(--i, 0) * -1s);
+  pointer-events: none;
+}
+
+.style-card:hover {
+  border-color: rgba(163, 230, 53, 0.55);
+  box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.2), 0 0 40px -6px rgba(163, 230, 53, 0.35);
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .style-card::before {
+    animation: none;
+  }
+}
