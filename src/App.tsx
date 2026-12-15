@@ -46,8 +46,8 @@ function App() {
                 className="hero__image"
                 src={site.heroImage}
                 alt={`${site.name} — ${site.tagline}`}
-                width={1200}
-                height={675}
+                width={400}
+                height={400}
                 fetchPriority="high"
               />
               <div className="hero__frame-shine" aria-hidden />

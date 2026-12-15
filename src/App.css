@@ -281,6 +281,7 @@ img {
 
 .hero__frame {
   position: relative;
+  max-width: min(440px, 100%);
   margin: 0 auto 1.25rem;
   border-radius: calc(var(--radius) + 4px);
   padding: 1px;
