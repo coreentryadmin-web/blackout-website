@@ -1,5 +1,5 @@
 import { useEffect, type CSSProperties } from "react";
-import { DiscordIcon, WhopIcon } from "./components/Icons";
+import { DiscordIcon, StyleIcon, WhopIcon } from "./components/Icons";
 import { site } from "./config/site";
 import { Ticker, WordScroll } from "./components/Ticker";
 
@@ -98,17 +98,32 @@ function App() {
         <section className="section section--styles" id="styles">
           <div className="container">
             <p className="section__label">How we trade</p>
-            <h2 className="section__title">Day trading. Swings. LEAPs.</h2>
+            <h2 className="section__title">Every timeframe. <span className="text-accent">One edge.</span></h2>
             <p className="section__lead">
-              One community, multiple timeframes — built for traders who want clarity, not chaos.
+              From intraday scalps to the Wheel to long-dated LEAPs — one community, built for traders who want clarity, not chaos.
             </p>
             <ul className="style-grid reveal">
               {site.tradingStyles.map((style, index) => (
                 <li key={style.id} className="style-card" style={{ "--i": index } as CSSProperties}>
-                  <span className="style-card__index">0{index + 1}</span>
+                  <div className="style-card__top">
+                    <span className="style-card__icon">
+                      <StyleIcon name={style.icon} />
+                    </span>
+                    <span className="style-card__index">{String(index + 1).padStart(2, "0")}</span>
+                  </div>
                   <span className="style-card__tag">{style.tag}</span>
                   <h3 className="style-card__title">{style.title}</h3>
                   <p className="style-card__text">{style.description}</p>
+                  <dl className="style-card__meta">
+                    <div>
+                      <dt>Hold</dt>
+                      <dd>{style.meta.hold}</dd>
+                    </div>
+                    <div>
+                      <dt>Risk</dt>
+                      <dd>{style.meta.risk}</dd>
+                    </div>
+                  </dl>
                 </li>
               ))}
             </ul>

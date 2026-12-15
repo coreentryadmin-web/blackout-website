@@ -22,3 +22,20 @@ export function WhopIcon({ className }: IconProps) {
     />
   );
 }
+
+const STYLE_ICON_PATHS: Record<string, string> = {
+  bolt: "M13 2 4 14h7l-1 8 9-12h-7l1-8z",
+  chart: "M3 3v18h18M7 15l4-4 3 3 5-6",
+  wave: "M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3 5-2",
+  cycle: "M20 11a8 8 0 0 0-14.5-4.6M4 4v4h4M4 13a8 8 0 0 0 14.5 4.6M20 20v-4h-4",
+  clock: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z",
+  coin: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 8h4.5a2 2 0 0 1 0 4H9h5a2 2 0 0 1 0 4H9V8zM11 6v2M11 16v2",
+};
+
+export function StyleIcon({ name }: { name: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={STYLE_ICON_PATHS[name] ?? STYLE_ICON_PATHS.chart} />
+    </svg>
+  );
+}

@@ -24,24 +24,57 @@ export const site = {
   tradingStyles: [
     {
       id: "day",
+      icon: "bolt",
       title: "Day Trading",
       tag: "Intraday",
       description:
         "Fast tape, tight risk, same-day execution. We break down openings, momentum, and reversals while markets are live — not after the bell.",
+      meta: { hold: "Minutes–hours", risk: "High" },
+    },
+    {
+      id: "options",
+      icon: "chart",
+      title: "Options Trading",
+      tag: "Calls & puts",
+      description:
+        "Strikes, expirations, and flow — how to read the chain, size the trade, and manage it once you're in.",
+      meta: { hold: "Hours–weeks", risk: "High" },
     },
     {
       id: "swing",
-      title: "Swings",
+      icon: "wave",
+      title: "Swing Trades",
       tag: "Multi-day",
       description:
         "Hold the move, not the noise. Swing setups with clear invalidation, weekly levels, and patience baked into every plan.",
+      meta: { hold: "Days–weeks", risk: "Medium" },
+    },
+    {
+      id: "wheel",
+      icon: "cycle",
+      title: "The Wheel",
+      tag: "Income strategy",
+      description:
+        "Sell cash-secured puts, take assignment, sell covered calls — repeat. We walk through strike selection and when to roll.",
+      meta: { hold: "Weeks", risk: "Moderate" },
     },
     {
       id: "leaps",
+      icon: "clock",
       title: "LEAPs",
       tag: "Long-dated options",
       description:
         "Defined-risk exposure with time on your side. We discuss structure, Greeks context, and how LEAPs fit a broader portfolio — education first.",
+      meta: { hold: "Months+", risk: "Defined" },
+    },
+    {
+      id: "crypto",
+      icon: "coin",
+      title: "Crypto & $NETWORK",
+      tag: "On-chain",
+      description:
+        "Majors and on-chain plays, including $NETWORK. Liquidity, volatility, and position sizing for a market that never closes.",
+      meta: { hold: "24/7", risk: "Very high" },
     },
   ],
   community: {
