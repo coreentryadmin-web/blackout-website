@@ -30,7 +30,7 @@ function App() {
         <div className="container header__inner">
           <a className="brand" href="/">
             <img className="brand__logo" src={site.logo} alt="" width={32} height={32} />
-            <span className="brand__name">{site.name}</span>
+            <span className="brand__name">BlackOut <span className="brand__accent">Trades</span></span>
           </a>
           <nav className="nav" aria-label="Primary">
             <a href="#styles">Styles</a>
