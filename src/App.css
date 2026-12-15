@@ -1759,3 +1759,12 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+@media (max-width: 640px) {
+  .nav a.nav__coin {
+    display: inline-flex;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+}
