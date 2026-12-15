@@ -75,6 +75,7 @@ export function Ticker({ words }: { words: readonly string[] }) {
                   <span className="ticker__symbol">
                     {item.quote.kind === "featured" ? `$${item.quote.symbol}` : item.quote.symbol}
                   </span>
+                  {item.quote.kind === "featured" ? <span className="ticker__badge">DEV</span> : null}
                   <span className="ticker__price">${formatPrice(item.quote.price)}</span>
                   {item.quote.change != null ? (
                     <span className={item.quote.change >= 0 ? "ticker__up" : "ticker__down"}>
