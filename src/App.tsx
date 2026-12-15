@@ -33,7 +33,7 @@ function App() {
             <span className="brand__name">BlackOut <span className="brand__accent">Trades</span></span>
           </a>
           <nav className="nav" aria-label="Primary">
-            <a href="#styles">Styles</a>
+            <a href="#styles">Strategies</a>
             <a href="#community">Community</a>
             <a href="#features">Features</a>
             <a href="#faq">FAQ</a>
@@ -193,7 +193,7 @@ function App() {
         <div className="container footer__inner">
           <p className="footer__brand">{site.name}</p>
           <ul className="footer__links">
-            <li><a href="#styles">Styles</a></li>
+            <li><a href="#styles">Strategies</a></li>
             <li><a href="#community">Community</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#faq">FAQ</a></li>
