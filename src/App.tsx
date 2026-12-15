@@ -100,7 +100,7 @@ function App() {
             <p className="section__label">How we trade</p>
             <h2 className="section__title">Every timeframe. <span className="text-accent">One edge.</span></h2>
             <p className="section__lead">
-              From intraday scalps to the Wheel to long-dated LEAPs — one community, built for traders who want clarity, not chaos.
+              However you trade, you're not trading alone.
             </p>
             <ul className="style-grid reveal">
               {site.tradingStyles.map((style, index) => (
