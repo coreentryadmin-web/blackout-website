@@ -70,7 +70,7 @@ function App() {
             <div className="hero__copy">
               <p className="hero__eyebrow">
                 <span className="hero__dot" aria-hidden />
-                Options · Swings · The Wheel · Crypto
+                Options · Swings · Crypto
               </p>
               <h1 className="hero__title">
                 {site.tagline.split(" ").map((word, i) => (
