@@ -89,18 +89,19 @@ img {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-display);
+  gap: 0.7rem;
+  font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
 }
 
 .brand__name {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
+}
+
+.brand__accent {
+  color: var(--yellow);
 }
 
 .brand__logo {
@@ -117,9 +118,9 @@ img {
 }
 
 .nav a:not(.btn) {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  font-weight: 500;
+  color: #d4d4d4;
+  font-size: 0.95rem;
+  font-weight: 600;
   transition: color 0.2s;
 }
 
@@ -210,8 +211,10 @@ img {
 }
 
 .btn--sm {
-  padding: 0.5rem 1.1rem;
-  font-size: 0.85rem;
+  padding: 0.55rem 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  letter-spacing: 0;
 }
 
 .btn--lg {
