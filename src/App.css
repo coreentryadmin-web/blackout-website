@@ -1658,3 +1658,9 @@ body {
     animation: none;
   }
 }
+
+/* Cursor on the card: the moving streak becomes a full, solid green ring */
+.style-card:hover::before {
+  animation-play-state: paused;
+  background: #a3e635;
+}
