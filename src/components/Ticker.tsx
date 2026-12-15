@@ -59,6 +59,7 @@ export function Ticker({ words }: { words: readonly string[] }) {
   }, []);
 
   const group = buildGroup(quotes, words);
+  if (group.length === 0) return null;
   const duration = `${Math.max(40, group.length * 2.4)}s`;
 
   return (
@@ -89,6 +90,27 @@ export function Ticker({ words }: { words: readonly string[] }) {
                 </span>
               ),
             )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function WordScroll({ words, reverse = false }: { words: readonly string[]; reverse?: boolean }) {
+  if (words.length === 0) return null;
+  const group: string[] = [];
+  while (group.length < MIN_ITEMS_PER_GROUP) group.push(...words);
+  return (
+    <div className={`ticker ticker--words${reverse ? " ticker--reverse" : ""}`} aria-hidden>
+      <div className="ticker__track" style={{ animationDuration: `${Math.max(40, group.length * 2.4)}s` }}>
+        {[0, 1].map((copy) => (
+          <div className="ticker__group" key={copy}>
+            {group.map((word, i) => (
+              <span key={`${copy}-${i}`} className="ticker__word ticker__word--big">
+                {word}
+              </span>
+            ))}
           </div>
         ))}
       </div>
