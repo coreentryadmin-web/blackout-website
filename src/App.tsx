@@ -33,19 +33,14 @@ function App() {
       <main>
         <section className="hero">
           <div className="hero__grid" aria-hidden />
-          <div className="hero__glow hero__glow--red" aria-hidden />
-          <div className="hero__glow hero__glow--gold" aria-hidden />
+          <div className="hero__glow" aria-hidden />
 
           <div className="container hero__shell">
-            <h1 className="sr-only">
-              {site.name} — {site.tagline}
-            </h1>
-
             <div className="hero__frame">
               <img
                 className="hero__image"
                 src={site.heroImage}
-                alt={`${site.name} — ${site.tagline}`}
+                alt={`${site.name} logo`}
                 width={400}
                 height={400}
                 fetchPriority="high"
@@ -53,16 +48,26 @@ function App() {
               <div className="hero__frame-shine" aria-hidden />
             </div>
 
-            <p className="hero__lead">{site.description}</p>
-            <div className="hero__actions">
-              <a className="btn btn--primary btn--lg" href={site.discordInvite} target="_blank" rel="noopener noreferrer">
-                <DiscordIcon className="btn__icon btn__icon--discord" />
-                Join the community
-              </a>
-              <a className="btn btn--outline btn--lg" href={site.whopUrl} target="_blank" rel="noopener noreferrer">
-                <WhopIcon className="btn__icon btn__icon--whop" />
-                Memberships
-              </a>
+            <div className="hero__copy">
+              <p className="hero__eyebrow">{site.name}</p>
+              <h1 className="hero__title">
+                {site.tagline.split(" ").map((word, i) => (
+                  <span key={word} className={i === 2 ? "hero__title-accent" : undefined}>
+                    {word}
+                  </span>
+                ))}
+              </h1>
+              <p className="hero__lead">{site.description}</p>
+              <div className="hero__actions">
+                <a className="btn btn--primary btn--lg" href={site.discordInvite} target="_blank" rel="noopener noreferrer">
+                  <DiscordIcon className="btn__icon btn__icon--discord" />
+                  Join the community
+                </a>
+                <a className="btn btn--outline btn--lg" href={site.whopUrl} target="_blank" rel="noopener noreferrer">
+                  <WhopIcon className="btn__icon btn__icon--whop" />
+                  Memberships
+                </a>
+              </div>
             </div>
           </div>
         </section>

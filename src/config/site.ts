@@ -3,7 +3,7 @@ export const site = {
   tagline: "Trade. Execute. Dominate.",
   description:
     "We’re building more than a chat room — a serious trading community on Discord where operators share flow, levels, and execution in real time.",
-  logo: "/favicon.svg",
+  logo: "/brand-b.png",
   heroImage: "/hero-b.png",
   whopLogo: "/whop-logo.jpg",
   discordInvite: "https://discord.gg/2SJN9jx8S",
