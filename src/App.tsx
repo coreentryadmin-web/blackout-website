@@ -1,9 +1,30 @@
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { DiscordIcon, WhopIcon } from "./components/Icons";
 import { site } from "./config/site";
 
 function App() {
   const marqueeItems = [...site.marquee, ...site.marquee];
+
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   return (
     <>
@@ -89,7 +110,7 @@ function App() {
             <p className="section__lead">
               One community, multiple timeframes — built for traders who want clarity, not chaos.
             </p>
-            <ul className="style-grid">
+            <ul className="style-grid reveal">
               {site.tradingStyles.map((style, index) => (
                 <li key={style.id} className="style-card" style={{ "--i": index } as CSSProperties}>
                   <span className="style-card__index">0{index + 1}</span>
@@ -108,7 +129,7 @@ function App() {
             <p className="section__label section__label--light">The mission</p>
             <h2 className="community__headline">{site.community.headline}</h2>
             <p className="community__subhead">{site.community.subhead}</p>
-            <ul className="community__pillars">
+            <ul className="community__pillars reveal">
               {site.community.pillars.map((pillar, index) => (
                 <li key={pillar.title} className="community__pillar" style={{ "--i": index } as CSSProperties}>
                   <h3 className="community__pillar-title">{pillar.title}</h3>
@@ -129,7 +150,7 @@ function App() {
             <p className="section__label">Inside the server</p>
             <h2 className="section__title">What you get</h2>
             <p className="section__lead">Everything you need to stay aligned with the market — in one place.</p>
-            <ul className="grid">
+            <ul className="grid reveal">
               {site.features.map((feature, index) => (
                 <li key={feature.title} className="card" style={{ "--card-i": index } as CSSProperties}>
                   <h3 className="card__title">{feature.title}</h3>
@@ -141,7 +162,7 @@ function App() {
         </section>
 
         <section className="section section--cta">
-          <div className="container cta">
+          <div className="container cta reveal">
             <p className="section__label">Get started</p>
             <h2 className="cta__title">Ready to plug in?</h2>
             <p className="cta__text">Free on Discord. Go deeper on Whop when you’re ready.</p>
@@ -162,14 +183,14 @@ function App() {
           <div className="container">
             <p className="section__label">Questions</p>
             <h2 className="section__title">FAQ</h2>
-            <dl className="faq">
+            <div className="faq reveal">
               {site.faq.map((item) => (
-                <div key={item.question} className="faq__item">
-                  <dt className="faq__q">{item.question}</dt>
-                  <dd className="faq__a">{item.answer}</dd>
-                </div>
+                <details key={item.question} className="faq__item">
+                  <summary className="faq__q">{item.question}</summary>
+                  <p className="faq__a">{item.answer}</p>
+                </details>
               ))}
-            </dl>
+            </div>
           </div>
         </section>
       </main>
@@ -177,6 +198,14 @@ function App() {
       <footer className="footer">
         <div className="container footer__inner">
           <p className="footer__brand">{site.name}</p>
+          <ul className="footer__links">
+            <li><a href="#styles">Styles</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href={site.discordInvite} target="_blank" rel="noopener noreferrer">Discord</a></li>
+            <li><a href={site.whopUrl} target="_blank" rel="noopener noreferrer">Whop</a></li>
+          </ul>
           {site.contactEmail ? (
             <p className="footer__contact">
               <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
