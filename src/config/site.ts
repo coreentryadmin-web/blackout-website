@@ -71,7 +71,7 @@ export const site = {
     {
       id: "crypto",
       icon: "coin",
-      title: "Crypto & $NETWORK",
+      title: "Crypto",
       tag: "On-chain",
       description:
         "Majors and on-chain plays, including $NETWORK. Liquidity, volatility, and position sizing for a market that never closes.",
