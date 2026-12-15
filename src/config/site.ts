@@ -79,14 +79,14 @@ export const site = {
     },
   ],
   community: {
-    headline: "We’re here to build a community — not just post alerts.",
+    headline: "A trading desk, not a signal feed.",
     subhead:
-      "BlackOut is a focused operator base: live voice, shared screens, honest breakdowns, and people who actually want to get better together.",
+      "BlackOut brings active traders together on Discord to work the session in real time — live voice, shared screens, and candid trade breakdowns, all built around a disciplined process.",
     pillars: [
-      { title: "Discord-first", text: "Everything happens in-server — flow, levels, and conversation in one place." },
-      { title: "Zero circus", text: "No lambos, no fake P&L. Process, discipline, and real market talk." },
-      { title: "Show your work", text: "Share setups, mistakes, and wins. Accountability is the edge." },
-      { title: "Level up daily", text: "From first chart to LEAPs — grow with traders who execute." },
+      { title: "Real-time collaboration", text: "Market flow, key levels, and trade discussion in one place, as the session unfolds." },
+      { title: "No hype, no noise", text: "No inflated P&L or lifestyle marketing — just process, risk management, and honest analysis." },
+      { title: "Full transparency", text: "Members share setups, mistakes, and results openly. Accountability is how we improve." },
+      { title: "Continuous development", text: "From your first chart to long-dated options, grow alongside traders who execute with discipline." },
     ],
     callout: "Pull up. Plug in. Build with us.",
   },

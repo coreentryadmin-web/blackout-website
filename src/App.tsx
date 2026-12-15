@@ -133,14 +133,14 @@ function App() {
         <section className="section mission" id="community">
           <div className="container mission__grid">
             <div className="mission__intro">
-              <p className="section__label mission__label">The mission</p>
+              <p className="section__label mission__label">Our approach</p>
               <h2 className="mission__title">
-                A community. <span className="text-accent">Not an alert feed.</span>
+                A trading desk. <span className="text-accent">Not a signal feed.</span>
               </h2>
               <p className="mission__sub">{site.community.subhead}</p>
               <a className="btn btn--primary btn--lg" href={site.discordInvite} target="_blank" rel="noopener noreferrer">
                 <DiscordIcon className="btn__icon btn__icon--discord" />
-                Enter Discord
+                Join the Discord
               </a>
             </div>
             <ol className="mission__list reveal">
