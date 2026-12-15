@@ -139,25 +139,30 @@ function App() {
           </div>
         </section>
 
-        <section className="section section--community" id="community">
-          <div className="community__bg" aria-hidden />
-          <div className="container community">
-            <p className="section__label section__label--light">The mission</p>
-            <h2 className="community__headline">{site.community.headline}</h2>
-            <p className="community__subhead">{site.community.subhead}</p>
-            <ul className="community__pillars reveal">
+        <section className="section mission" id="community">
+          <div className="container mission__grid">
+            <div className="mission__intro">
+              <p className="section__label mission__label">The mission</p>
+              <h2 className="mission__title">
+                A community. <span className="text-accent">Not an alert feed.</span>
+              </h2>
+              <p className="mission__sub">{site.community.subhead}</p>
+              <a className="btn btn--primary btn--lg" href={site.discordInvite} target="_blank" rel="noopener noreferrer">
+                <DiscordIcon className="btn__icon btn__icon--discord" />
+                Enter Discord
+              </a>
+            </div>
+            <ol className="mission__list reveal">
               {site.community.pillars.map((pillar, index) => (
-                <li key={pillar.title} className="community__pillar" style={{ "--i": index } as CSSProperties}>
-                  <h3 className="community__pillar-title">{pillar.title}</h3>
-                  <p className="community__pillar-text">{pillar.text}</p>
+                <li key={pillar.title} className="mission__item">
+                  <span className="mission__num">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="mission__item-title">{pillar.title}</h3>
+                    <p className="mission__item-text">{pillar.text}</p>
+                  </div>
                 </li>
               ))}
-            </ul>
-            <p className="community__callout">{site.community.callout}</p>
-            <a className="btn btn--primary btn--lg community__cta" href={site.discordInvite} target="_blank" rel="noopener noreferrer">
-              <DiscordIcon className="btn__icon btn__icon--discord" />
-              Enter Discord
-            </a>
+            </ol>
           </div>
         </section>
 
