@@ -1,10 +1,9 @@
 import { useEffect, type CSSProperties } from "react";
 import { DiscordIcon, WhopIcon } from "./components/Icons";
 import { site } from "./config/site";
+import { Ticker } from "./components/Ticker";
 
 function App() {
-  const marqueeItems = [...site.marquee, ...site.marquee];
-
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement>(".reveal");
     if (!("IntersectionObserver" in window)) {
@@ -93,15 +92,7 @@ function App() {
           </div>
         </section>
 
-        <div className="marquee" aria-hidden>
-          <div className="marquee__track">
-            {marqueeItems.map((item, i) => (
-              <span key={`${item}-${i}`} className="marquee__item">
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
+        <Ticker words={site.marquee} />
 
         <section className="section section--styles" id="styles">
           <div className="container">

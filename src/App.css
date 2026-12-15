@@ -347,48 +347,110 @@ img {
   justify-content: flex-start;
 }
 
-/* —— Marquee —— */
-.marquee {
+/* —— Ticker —— */
+.ticker {
   border-block: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.55);
   overflow: hidden;
-  padding: 0.85rem 0;
+  padding: 0.8rem 0;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
-.marquee__track {
+.ticker__track {
   display: flex;
   width: max-content;
-  gap: 2.5rem;
-  animation: marquee-scroll 32s linear infinite;
+  animation: ticker-scroll 60s linear infinite;
 }
 
-.marquee__item {
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ticker__quote,
+.ticker__word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.4rem;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ticker__word {
   font-weight: 800;
   letter-spacing: 0.2em;
-  color: transparent;
-  background: linear-gradient(90deg, var(--red), var(--yellow), var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  white-space: nowrap;
+  color: rgba(163, 230, 53, 0.55);
 }
 
-.marquee__item::after {
-  content: "◆";
-  margin-left: 2.5rem;
-  font-size: 0.45rem;
-  vertical-align: middle;
-  opacity: 0.6;
-  -webkit-text-fill-color: var(--yellow);
+.ticker__symbol {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
 }
 
-@keyframes marquee-scroll {
+.ticker__price {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.ticker__up,
+.ticker__down {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.ticker__up {
+  color: #4ade80;
+}
+
+.ticker__down {
+  color: #f87171;
+}
+
+.ticker__quote--featured {
+  margin: 0 0.4rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid rgba(163, 230, 53, 0.45);
+  border-radius: 999px;
+  background: rgba(132, 204, 22, 0.1);
+  box-shadow: 0 0 18px rgba(132, 204, 22, 0.18);
+}
+
+.ticker__quote--featured .ticker__symbol {
+  color: var(--yellow);
+}
+
+.ticker__badge {
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: #0a0a0a;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+@keyframes ticker-scroll {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
   }
 }
 
