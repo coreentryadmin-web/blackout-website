@@ -1774,3 +1774,30 @@ body {
   max-width: 52ch;
   text-wrap: balance;
 }
+
+/* Phones/tablets: hero stacks into one column (must come after the desk-theme grid override) */
+@media (max-width: 900px) {
+  .hero__shell {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__copy {
+    text-align: center;
+  }
+
+  .hero__eyebrow {
+    justify-content: center;
+  }
+
+  .hero__actions,
+  .hero__trust {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
