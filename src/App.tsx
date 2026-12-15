@@ -100,7 +100,7 @@ function App() {
             <p className="section__label">How we trade</p>
             <h2 className="section__title">Every timeframe. <span className="text-accent">One edge.</span></h2>
             <p className="section__lead">
-              Scalps to LEAPs, stocks to on-chain. Six ways to trade — one disciplined process behind every one.
+              However you trade, you're not trading alone.
             </p>
             <ul className="style-grid reveal">
               {site.tradingStyles.map((style, index) => (
