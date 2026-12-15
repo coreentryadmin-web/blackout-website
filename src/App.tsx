@@ -56,7 +56,8 @@ function App() {
           <div className="hero__glow" aria-hidden />
 
           <div className="container hero__shell">
-            <div className="hero__frame">
+            <div className="hero__visual">
+              <div className="hero__halo" aria-hidden />
               <img
                 className="hero__image"
                 src={site.heroImage}
@@ -65,11 +66,13 @@ function App() {
                 height={400}
                 fetchPriority="high"
               />
-              <div className="hero__frame-shine" aria-hidden />
             </div>
 
             <div className="hero__copy">
-              <p className="hero__eyebrow">{site.name}</p>
+              <p className="hero__eyebrow">
+                <span className="hero__dot" aria-hidden />
+                Options · Swings · The Wheel · Crypto
+              </p>
               <h1 className="hero__title">
                 {site.tagline.split(" ").map((word, i) => (
                   <span key={word} className={i === 2 ? "hero__title-accent" : undefined}>
@@ -88,6 +91,11 @@ function App() {
                   Memberships
                 </a>
               </div>
+              <ul className="hero__trust">
+                <li>Free to join on Discord</li>
+                <li>Live market flow</li>
+                <li>Cancel anytime on Whop</li>
+              </ul>
             </div>
           </div>
         </section>
