@@ -41,14 +41,6 @@ function App() {
               <span className="nav__coin-dot" aria-hidden />
               NETWORK Coin
             </a>
-            <a className="btn btn--ghost btn--sm" href={site.discordInvite} target="_blank" rel="noopener noreferrer">
-              <DiscordIcon className="btn__icon btn__icon--discord" />
-              Discord
-            </a>
-            <a className="btn btn--primary btn--sm" href={site.whopUrl} target="_blank" rel="noopener noreferrer">
-              <WhopIcon className="btn__icon btn__icon--whop" />
-              Join on Whop
-            </a>
           </nav>
         </div>
       </header>
